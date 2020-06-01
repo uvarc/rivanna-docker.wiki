@@ -10,16 +10,55 @@
 * `LABEL maintainer=<user>@virginia.edu`
 
 ### Clean up after installation
-The clean up command and installation command **must be in the same `RUN` command**.
+The installation command and clean up command **must be in the same `RUN` command**.
 
-* `apt-get`  
+#### `apt-get` (Debian/Ubuntu)
+
 ```
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ... && \
     rm -rf /var/lib/apt/lists/*
 ```  
-    * This syntax is mandatory!
-        * Update and install must have `&&`
-        * Flag `-y` is needed
-        * Use `--no-install-recommends` to avoid installing unnecessary packages
-        * Line breaks are optional
+
+* Flag `-y` is needed
+* Use `--no-install-recommends` to avoid installing unnecessary packages
+* Line breaks are optional
+
+#### `yum` (RHEL/CentOS)
+
+```
+RUN yum -y install ... && \
+    yum -y clean all && rm -rf /var/cache/yum
+```
+
+#### `apk` (Alpine)
+
+```
+RUN apk add --no-cache ...
+```
+
+No separate clean up is needed.
+
+#### `conda` (Anaconda/Miniconda)
+
+```
+RUN conda install ... && \
+    conda clean --all
+```
+
+#### `pip`
+
+```
+RUN pip install --no-cache-dir ...
+```
+
+### Reduce the number of `RUN` commands
+It is not necessary to concatenate everythin into one `RUN` command.
+* Example: [Hydrator](https://github.com/uvarc/rivanna-docker/tree/master/hydrator) has one for `apt-get` and another for the software.
+
+### Add environment variables (`ENV`)
+* Add `PATH`, `LD_LIBRARY_PATH`, etc. for user's convenience.
+* Set `LC_ALL C` (or any other locale).
+
+### Set default run command (`ENTRYPOINT`)
+This is the command that will be executed upon `singularity run <app>_<tag>.sif` or equivalently `./<app>_<tag>.sif`.
