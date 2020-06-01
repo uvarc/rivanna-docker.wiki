@@ -12,12 +12,12 @@
 ### Clean up after installation
 The clean up command and installation command **must be in the same `RUN` command**.
 
-* `apt-get`
+* `apt-get`  
 ```
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ... && \
     rm -rf /var/lib/apt/lists/*
-```
+```  
     * This syntax is mandatory!
         * Update and install must have `&&`
         * Flag `-y` is needed
