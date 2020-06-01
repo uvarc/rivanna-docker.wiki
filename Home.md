@@ -1,3 +1,4 @@
-rivanna-docker
+Instructions and tips for contributing to [rivanna-docker](https://github.com/uvarc/rivanna-docker)
 
-## Instructions for Contribution
+* [Instructions](Instructions)
+* [Tips](Tips)
