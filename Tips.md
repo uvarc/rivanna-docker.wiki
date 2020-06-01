@@ -11,7 +11,7 @@
 
 ### Clean up after installation
 |Package installer | Command | Comment |
-|---|---|
+|---|---|---|
 |`apt-get` | ```apt-get update && apt-get install -y --no-install-recommends \
 ... && \
 rm -rf /var/lib/apt/lists/*```| Very important to add `--no-install-recommends`
