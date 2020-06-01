@@ -16,7 +16,7 @@ The installation command and clean up command **must be in the same `RUN` comman
 
 ```
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    ... && \
+        ... && \
     rm -rf /var/lib/apt/lists/*
 ```  
 
@@ -53,7 +53,7 @@ RUN pip install --no-cache-dir ...
 ```
 
 ### Reduce the number of `RUN` commands
-It is not necessary to concatenate everythin into one `RUN` command.
+It is not necessary to concatenate everything into one `RUN` command.
 * Example: [Hydrator](https://github.com/uvarc/rivanna-docker/tree/master/hydrator) has one for `apt-get` and another for the software.
 
 ### Add environment variables (`ENV`)
