@@ -10,8 +10,16 @@
 * `LABEL maintainer=<user>@virginia.edu`
 
 ### Clean up after installation
-|Package installer | Command | Comment |
-|---|---|---|
-|`apt-get` | ```apt-get update && apt-get install -y --no-install-recommends \
-... && \
-rm -rf /var/lib/apt/lists/*```| Very important to add `--no-install-recommends`
+The clean up command and installation command **must be in the same `RUN` command**.
+
+* `apt-get`
+```
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ... && \
+    rm -rf /var/lib/apt/lists/*
+```
+    * This syntax is mandatory!
+        * Update and install must have `&&`
+        * Flag `-y` is needed
+        * Use `--no-install-recommends` to avoid installing unnecessary packages
+        * Line breaks are optional
