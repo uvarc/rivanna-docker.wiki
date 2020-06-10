@@ -20,7 +20,12 @@ https://github.com/christian-korneck/docker-pushrm
     1. Prepare a `Dockerfile` (see [Tips](Tips))
     1. Build with explicit tag (do not use `latest`): `docker build -t uvarc/<app>:<tag>`  
        Use the app version (and suffix if needed) as the tag
-    1. Test locally (or on Rivanna - see below)
+    1. Test locally: `docker run --rm -it uvarc/<app>:<tag>`
+    1. Convert to Singularity to test on Rivanna:  
+       ```
+       singularity build <app>-test.sif docker-daemon://uvarc/<app>:<tag>`
+       scp <app>-test.sif <id>@rivanna.hpc.virginia.edu:
+       ```
 1. Write `README.md` for the app
 1. Deploy
     1. Login to Docker Hub: `docker login`
