@@ -1,6 +1,6 @@
 ## Tips for Building Docker Images
 
-### Choice of base OS (`FROM`)
+### Choose base image (`FROM`)
 * For simple package installation, use `alpine`.
     * Example: [Inkscape](https://github.com/uvarc/rivanna-docker/tree/master/inkscape)
 * Start from a [Docker official image](https://docs.docker.com/docker-hub/official_images/) if possible.
@@ -10,7 +10,7 @@
 * `LABEL maintainer=<user>@virginia.edu`
 
 ### Clean up after installation
-The installation command and clean up command **must be in the same `RUN` command**.
+The installation command and clean up command **must be in the same `RUN` statement**.
 
 #### `apt-get` (Debian/Ubuntu)
 
@@ -52,13 +52,13 @@ RUN conda install ... && \
 RUN pip install --no-cache-dir ...
 ```
 
-### Reduce the number of `RUN` commands
-It is not necessary to concatenate everything into one `RUN` command.
+### Reduce the number of `RUN` statements
+But it is not necessary to concatenate everything into one `RUN` command.
 * Example: [Hydrator](https://github.com/uvarc/rivanna-docker/tree/master/hydrator) has one for `apt-get` and another for the software.
 
 ### Add environment variables (`ENV`)
 * Add `PATH`, `LD_LIBRARY_PATH`, etc. for user's convenience.
-* Set `LC_ALL C` (or any other locale).
+* Set `LC_ALL C` (or some other locale).
 
 ### Set default run command (`ENTRYPOINT`)
 This is the command that will be executed upon `singularity run <app>_<tag>.sif` or equivalently `./<app>_<tag>.sif`.
