@@ -18,6 +18,15 @@ https://github.com/christian-korneck/docker-pushrm
 1. Clone this repository
 1. Build and test
     1. Prepare a `Dockerfile` (see [Tips](Tips))
+        - Please provide the following `LABEL`s:
+
+            ```Dockerfile
+            LABEL maintainer=<id>@virginia.edu
+            LABEL homepage=https://...
+            LABEL description=...
+            LABEL moduleclass=...
+            LABEL gpu=true  # Optional (default: false)
+            ```
     1. Build with explicit tag (do not use `latest`): `docker build -t uvarc/<app>:<tag> .`  
        Use the app version (and suffix if needed) as the tag
     1. Test locally: `docker run --rm -it uvarc/<app>:<tag>`
