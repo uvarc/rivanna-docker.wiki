@@ -7,14 +7,16 @@
 * Use the `-slim` tag if provided.
 
 ### Label yourself as maintainer (`LABEL`)
-* `LABEL maintainer=<user>@virginia.edu`
+```Dockerfile
+LABEL maintainer=<user>@virginia.edu
+```
 
 ### Clean up after installation
 The installation command and clean up command **must be in the same `RUN` statement**.
 
 #### `apt-get` (Debian/Ubuntu)
 
-```
+```Dockerfile
 RUN apt-get update && apt-get install -y --no-install-recommends \
         ... && \
     rm -rf /var/lib/apt/lists/*
@@ -26,14 +28,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 #### `yum` (RHEL/CentOS)
 
-```
+```Dockerfile
 RUN yum -y install ... && \
     yum -y clean all && rm -rf /var/cache/yum
 ```
 
 #### `apk` (Alpine)
 
-```
+```Dockerfile
 RUN apk add --no-cache ...
 ```
 
@@ -41,14 +43,14 @@ No separate clean up is needed.
 
 #### `conda` (Anaconda/Miniconda)
 
-```
+```Dockerfile
 RUN conda install ... && \
     conda clean --all
 ```
 
 #### `pip`
 
-```
+```Dockerfile
 RUN pip install --no-cache-dir ...
 ```
 
